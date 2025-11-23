@@ -20,16 +20,27 @@ class AuthenticatedSessionController extends Controller
     }
 
     /**
-     * Handle an incoming authentication request.
-     */
-    public function store(LoginRequest $request): RedirectResponse
-    {
-        $request->authenticate();
+ * Handle an incoming authentication request.
+ */
+public function store(LoginRequest $request): RedirectResponse
+{
+    $request->authenticate();
 
-        $request->session()->regenerate();
+    $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard', absolute: false));
-    }
+    // Determine fallback path based on role
+    $user = $request->user();
+    $fallback = match ($user->role ?? 'customer') {
+        'admin'   => route('dashboard', [], false),
+        'seller'  => '/seller/dashboard',
+        'courier' => '/courier/home',
+        default   => route('dashboard', [], false),
+    };
+
+    // Preserve intended URL if present; otherwise use role-based fallback
+    return redirect()->intended($fallback);
+}
+
 
     /**
      * Destroy an authenticated session.
