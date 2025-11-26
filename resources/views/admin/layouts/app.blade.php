@@ -42,7 +42,8 @@
   @include('admin.partials._offcanvas')
 
   {{-- Modal (Add product / quick product form) --}}
-  @include('admin.partials._modal')
+  {{-- @include('admin.partials._modal') --}}
+
 
   {{-- Toast container --}}
   <div id="toast-container" class="fixed bottom-6 right-6 space-y-2 z-50"></div>

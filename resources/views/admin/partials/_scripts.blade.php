@@ -40,23 +40,79 @@ document.addEventListener('DOMContentLoaded', function () {
   document.getElementById('offcanvas-backdrop')?.addEventListener('click', hideOffcanvas);
 
   // Modal controls
-  const modal = document.getElementById('modal');
-  const showAddModalBtn = document.getElementById('show-add-modal');
-  const closeModalBtns = [document.getElementById('close-modal'), document.getElementById('modal-cancel')];
+  // const modal = document.getElementById('modal');
+  // const showAddModalBtn = document.getElementById('show-add-modal');
+  // const closeModalBtns = [document.getElementById('close-modal'), document.getElementById('modal-cancel')];
 
-  function openModal() {
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
+  // function openModal() {
+  //   modal.classList.remove('hidden');
+  //   modal.classList.add('flex');
+  //   document.body.style.overflow = 'hidden';
+  // }
+  // function closeModal() {
+  //   modal.classList.add('hidden');
+  //   modal.classList.remove('flex');
+  //   document.body.style.overflow = '';
+  // }
+  // showAddModalBtn?.addEventListener('click', openModal);
+  // closeModalBtns.forEach(b => b?.addEventListener('click', closeModal));
+  // document.getElementById('modal-backdrop')?.addEventListener('click', closeModal);
+
+  /* MODAL */
+  function openModalById(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.remove('hidden');
+    el.classList.add('flex');
     document.body.style.overflow = 'hidden';
   }
-  function closeModal() {
-    modal.classList.add('hidden');
-    modal.classList.remove('flex');
+  function closeModalById(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.add('hidden');
+    el.classList.remove('flex');
     document.body.style.overflow = '';
   }
-  showAddModalBtn?.addEventListener('click', openModal);
-  closeModalBtns.forEach(b => b?.addEventListener('click', closeModal));
-  document.getElementById('modal-backdrop')?.addEventListener('click', closeModal);
+
+  // open buttons: data-modal-open="modalId"
+  document.querySelectorAll('[data-modal-open]').forEach(btn =>
+    btn.addEventListener('click', e => openModalById(btn.dataset.modalOpen))
+  );
+
+  // close buttons: data-modal-close="modalId"
+  document.querySelectorAll('[data-modal-close]').forEach(btn =>
+    btn.addEventListener('click', e => closeModalById(btn.dataset.modalClose))
+  );
+
+  // close on backdrop click
+  document.addEventListener('click', (e) => {
+    // modal backdrop elements have id like modalId-backdrop
+    if (!e.target.id) return;
+    if (e.target.id.endsWith('-backdrop')) {
+      const modalId = e.target.id.replace('-backdrop','');
+      closeModalById(modalId);
+    }
+  });
+
+  // ESC key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('[id].flex').forEach(el => {
+         // find only our modals/offcanvas showing as flex
+         if (el.id && el.classList.contains('flex')) {
+           // close modal style elements (modal use flex), offcanvas is different — we'll use aria-hidden on panel
+           if (document.getElementById(el.id + '-panel')) {
+             // offcanvas — call hideOffcanvas below
+             hideOffcanvasById(el.id);
+           } else {
+             closeModalById(el.id);
+           }
+         }
+      });
+    }
+  });
+
+  
 
   // Toast helper
   function toast(message, opts={timeout:3000}) {

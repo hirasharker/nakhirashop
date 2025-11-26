@@ -194,4 +194,33 @@
     </div>
 </div>
 
+<button data-modal-open="quickProductModal">Open Quick Product Comp</button>
+
+<button data-modal-open="quickCategoryModal">Open Quick Category Comp</button>
+
+
+
+  {{-- Quick Product --}}
+  <x-form-modal id="quickProductModal" title="Quick Product" sizeClass="max-w-md" name="quick-product-modal">
+    <form id="quick-product-form"> 
+        <h1>Hello from modal</h1>
+        <input type="text" >
+    </form>
+  </x-form-modal>
+
+  <x-form-modal id="quickCategoryModal" title="Quick Category" sizeClass="max-w-2xl" name="quick-category-modal">
+    <form id="quick-product-form"> 
+        <h1>Hello from modal</h1>
+        <input type="text" >
+        <input type="text" placeholder="test category">
+    </form>
+  </x-form-modal>
+
+  {{-- User Edit --}}
+  {{-- <x-modal id="editUserModal" title="Edit User" sizeClass="max-w-lg">
+    <form id="edit-user-form"> ... </form>
+  </x-modal> --}}
+
+
+
 @endsection
